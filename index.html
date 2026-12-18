@@ -1,28 +1,90 @@
-<!DOCTYPE html>
-<!--
-
-//-->
+<!doctype html>
 <html lang="ja">
 <head>
-	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js" id="jquery-js"></script>
-	<link rel="shortcut icon" type="image/x-icon" href="./favicon.ico">
-	<title>勇一工房</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="./favicon.ico">
+<title>勇一工房</title>
+<style>
+body {
+  margin: 0 14px;
+  color: #243e54;
+  background-color: #edf5f6;
+  background-image: linear-gradient(#dae9ed 1px, transparent 1px),
+                    linear-gradient(90deg,#dae9ed 1px, transparent 1px);
+  background-size: 16px 16px;
+  font-family: "ＭＳ Ｐゴシック", "Hiragino Kaku Gothic ProN", sans-serif;
+}
+main {
+  max-width: 476px;
+  margin: clamp(28px,10vh,100px) auto;
+  border: 1px solid #436780;
+  padding: 5px;
+  background: #fffef8;
+  box-shadow: 4px 4px #aec5cf;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px 0;
+  background: #dcecf4;
+  border: 1px solid #93b5c7;
+}
+h1 {
+  font: bold 32px "ＭＳ 明朝", "Yu Mincho", serif;
+  letter-spacing: .16em;
+  text-shadow: 2px 2px white;
+  margin: 0;
+}
+small {display:block; font: 12px monospace; letter-spacing:.08em; margin-top:4px}
+h2 {
+  font-size: 15px;
+  margin: 5px 0 0;
+  padding: 5px 12px;
+  background: #365b78;
+  color: white;
+  letter-spacing:.12em;
+}
+ul {margin: 8px 4%; padding:0; list-style:none}
+li + li {border-top: 1px dotted #98aab3}
+a {display:block; padding:13px 3px; color:#1649a0; text-underline-offset:3px}
+a:visited {color:#6c417c}
+a::before {
+  content:"";
+  display:inline-block;
+  margin:0 12px 1px 4px;
+  border:5px solid transparent;
+  border-left:7px solid #bb572c;
+}
+a:hover, a:focus-visible {color:#a23416; background:#fff3c8}
+footer {border-top:3px double #93b5c7; padding:8px 6px 3px; text-align:right; font:12px monospace}
+</style>
 </head>
 <body>
-	<header>
-	</header>
-	<main role="main">
-		<div class="container">
-			<a href="./dmax">だいまっくすけいさんよう</a><br />
-			<a href="./lethal/">りーさるかんぺ</a><br />
-			<a href="./pictskill/">ぴくとすきる</a><br />
-			<a href="./sumskill/">しょうかんすきる</a><br />
-			鼻毛<br />
-		</div>
-	</main>
-	<footer>
-	</footer>
+<main>
+  <header>
+    <svg width="64" height="56" viewBox="0 0 32 28" shape-rendering="crispEdges" aria-hidden="true">
+      <path fill="#243e54" d="M3 1h24v18h-9v2h11v6H1v-6h11v-2H3z"/>
+      <path fill="#c6c6b9" d="M4 2h22v16H4zM2 22h26v4H2zM13 19h4v2h-4z"/>
+      <path fill="#fffef8" d="M4 2h22v1H5v14H4zM2 22h26v1H2z"/>
+      <path fill="#243e54" d="M6 4h18v11H6zM17 24h8v1h-8z"/>
+      <path fill="#89f2c6" d="M9 6h2v1H9zM11 7h2v1h-2zM13 8h2v1h-2zM11 9h2v1h-2zM9 10h2v1H9zM15 11h5v1h-5z"/>
+      <path fill="#ce5821" d="M21 16h3v1h-3zM4 24h2v1H4z"/>
+    </svg>
+    <div><h1>勇一工房</h1><small>tools.ranger0.com</small></div>
+  </header>
+  <nav aria-labelledby="menu">
+    <h2 id="menu">ツール置き場</h2>
+    <ul>
+      <li><a href="./dmax">だいまっくすけいさんよう</a></li>
+      <li><a href="./lethal/">りーさるかんぺ</a></li>
+      <li><a href="./pictskill/">ぴくとすきる</a></li>
+      <li><a href="./sumskill/">しょうかんすきる</a></li>
+    </ul>
+  </nav>
+  <footer>© 勇一工房</footer>
+</main>
 </body>
 </html>
