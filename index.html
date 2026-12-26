@@ -59,7 +59,9 @@ a::before {
   border-left:7px solid #bb572c;
 }
 a:hover, a:focus-visible {color:#a23416; background:#fff3c8}
-footer {border-top:3px double #93b5c7; padding:8px 6px 3px; text-align:right; font:12px monospace}
+footer a {display:inline-block;padding:6px 0;font-size:14px}
+footer a::before {display:none}
+footer {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:3px double #93b5c7; padding:8px 6px 3px; text-align:right; font:12px monospace}
 .weld-badge {
   display:block; flex:none; box-sizing:border-box; width:56px; height:56px;
   border-radius:50%; border:1px solid #243e54;
@@ -90,7 +92,7 @@ footer {border-top:3px double #93b5c7; padding:8px 6px 3px; text-align:right; fo
       <li><a href="./sumskill/">しょうかんすきる</a></li>
     </ul>
   </nav>
-  <footer>© Weld Labo</footer>
+  <footer><a href="https://ranger0.com/contact" target="_blank" rel="noopener">お問い合わせ</a><span>© Weld Labo</span></footer>
 </main>
 </body>
 </html>
