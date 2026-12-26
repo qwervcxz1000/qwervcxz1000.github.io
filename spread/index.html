@@ -2902,7 +2902,7 @@ SOFTWARE.
       const r = limit(
         a.reduce((s, o) => s + Math.hypot(o.x - 300, o.y - 300), 0) / 8,
         60,
-        270,
+        native() ? 220 : 270,
       );
       change(() =>
         a.forEach((o, i) => {
