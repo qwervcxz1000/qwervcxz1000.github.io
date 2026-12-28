@@ -3,30 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ポケモンSV レイド用育成計算｜努力値・火力指数・耐久指数比較｜Weld Labo</title>
-<meta name="description" content="ポケモンSVのテラレイド向けに、努力値・個体値・性格補正から実数値、物理と特殊の火力指数・耐久指数を計算。HP振りと防御振りの差を比較できます。">
+<title>ポケモン育成計算｜努力値・火力指数・耐久指数比較｜Weld Labo</title>
+<meta name="description" content="全国図鑑No.0001〜1025に対応。、努力値・個体値・性格補正から実数値、物理と特殊の火力指数・耐久指数を計算。HP振りと防御振りの差を比較できます。">
 <link rel="canonical" href="https://tools.ranger0.com/poke/">
 <link rel="icon" href="/favicon.ico?v=badge-a1">
-<link rel="stylesheet" href="style.css">
-<script defer src="data.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="data.js?v=2"></script><script defer src="app.js?v=2"></script>
 </head>
 <body>
 <header><div><a href="/">Weld Labo</a><button id="share">共有URLをコピー</button></div></header>
 <main>
-<h1>ポケモンSV <span>レイド用育成計算</span></h1>
+<h1>ポケモン育成計算 <span>全国図鑑 No.0001–1025</span></h1>
 <div class="columns">
 <section>
 <h2>ステータス</h2>
 <div class="pad">
-<div class="choose"><label>ポケモンを検索<input type="search" id="query" placeholder="例：てつの" autocomplete="off"></label>
+<div class="choose"><label>名前・図鑑No.<input type="search" id="query" placeholder="例：ぬおー" autocomplete="off"></label>
 <label>種族・フォルム<select id="mon"></select></label>
 <label>レベル<input type="number" id="lv" min="1" max="100" inputmode="numeric"></label></div>
+<div class="line"><label><input type="checkbox" id="dexSort"> 図鑑順</label><div id="levels"><button>Lv.50</button> <button>Lv.100</button></div></div>
 <div class="line"><strong id="name"></strong><span id="total"></span></div>
 <table><thead><tr><th>能力</th><th>種族値</th><th>個体値</th><th>努力値</th><th>性格</th><th>実数値</th></tr></thead><tbody id="stats"></tbody></table>
 <div class="line"><b id="points"></b><button id="clear">努力値をクリア</button></div>
 <meter id="meter" max="510" aria-label="努力値合計"></meter>
 <div class="line"><b>耐久振り替え</b><div id="sets"></div></div>
 <small>H・B・Dのうち選択した能力を252、ほかの2つを0にします。</small>
+<details id="optimizer"><summary>耐久が最大になる努力値を探す</summary>
+<small>攻撃・特攻・素早さを固定し、残りをH・B・Dに配分します。両受けは物理・特殊の低い方を最大化。同点なら耐久合計が高く、次に使用努力値が少ない案を優先します。</small>
+<div id="plans"></div></details>
 <div id="warning" role="alert"></div>
 </div></section>
 <section>
@@ -45,9 +49,9 @@
 </div></section></div>
 <div id="notice" role="status"></div>
 <details><summary>計算方法・使い方</summary>
-<p>テラレイドでの育成案を比較するための目安です。実際のダメージや被ダメージは相手の能力、相性などで変わります。</p>
+<p>レイドや対戦での育成案を比較するための目安です。実際のダメージや被ダメージは相手の能力、相性などで変わります。</p>
 <p>火力指数 ＝ 攻撃または特攻 × 技の威力 × タイプ一致 × 攻撃補正<br>耐久指数 ＝ HP × 防御または特防 × 防御補正</p>
-<p>補正には倍率を入力してください。性格は↑が1.1倍、↓が0.9倍です。努力値は各能力で4ごとに切り捨てて計算します。旧版の831種・フォルムを収録しています。</p>
+<p>補正には倍率を入力してください。性格は↑が1.1倍、↓が0.9倍です。努力値は各能力で4ごとに切り捨てて計算します。ヌケニンのHPは1固定です。</p><p>全国図鑑1,025種、メガシンカやリージョンフォームなどを含む1,258件。種族値は旧版および<a href="https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv">PokéAPI</a>を使用。見た目だけの違いは一部省略しています。全種を通常の努力値・個体値の式で比較します。過去世代の種族値や作品独自の計算式、登場可否、特性・持ち物の効果は自動反映しません。</p>
 <p>基準を設定してから努力値やポケモンを変更すると、指数の差を比較できます。共有URLには現在の条件と比較基準が入ります。通常の再訪時はこのブラウザで最後に入力した有効な条件を復元します。</p>
 <button id="reset">初期設定に戻す</button></details>
 <footer><a href="/">Weld Laboに戻る</a><a href="https://ranger0.com/20231025/20439.html">ソロレイド用おすすめランキング</a></footer>

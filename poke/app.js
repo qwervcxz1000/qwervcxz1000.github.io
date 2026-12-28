@@ -26,14 +26,24 @@ for(const i of [0,2,4]){
  $('sets').append(button);
 }
 const kana=s=>s.normalize('NFKC').replace(/\s/g,'').replace(/[ぁ-ゖ]/g,x=>String.fromCharCode(x.charCodeAt(0)+96)).toLowerCase();
+const catalog=species.map(([name],i)=>({name,no:dexIds[i],key:kana(name)}));
+const byName=new Map(catalog.map((p,i)=>[p.name,i]));
+const alpha=new Intl.Collator('ja');
+const alphabetical=[...catalog].sort((a,b)=>alpha.compare(a.key,b.key));
+const numbered=[...catalog].sort((a,b)=>a.no-b.no);
 function options(q,selected){
- const list=document.createDocumentFragment();
- for(const [name] of species){
-  if(kana(name).includes(kana(q))) list.append(new Option(name.replace(/\n/g,''),name,false,name===selected));
+ const list=document.createDocumentFragment(),term=kana(q);
+ const numeric=/^\d+$/.test(term);
+ const matches=(numeric||$("dexSort").checked?numbered:alphabetical).filter(p=>numeric?p.no===Number(term):p.key.includes(term));
+ if(term&&!numeric)matches.sort((a,b)=>Number(b.key.startsWith(term))-Number(a.key.startsWith(term)));
+ for(const {name,no} of matches){
+  list.append(new Option(name.replace(/\n/g,'')+'　No.'+String(no).padStart(4,'0'),name,false,name===selected));
  }
- if(!list.childNodes.length)list.append(new Option('該当なし',''));
+ if(!matches.length)list.append(new Option('該当なし',''));
  $('mon').replaceChildren(list);
 }
+$('dexSort').onchange=()=>{options($('query').value,$('mon').value);update()};
+Array.from($('levels').children).forEach((el,i)=>el.onclick=()=>{$('lv').value=i?100:50;update()});
 function read(){return [$('mon').value,...fields.map(id=>Number($(id).value))]}
 function valid(a){
  if(!Array.isArray(a)||a.length!==initial.length||!species.some(p=>p[0]===a[0]))return false;
@@ -46,10 +56,11 @@ function valid(a){
 }
 function calc(a){
  const [name,lv,power,stab,atk,def]=a;
- const base=species.find(p=>p[0]===name).slice(1);
+ const base=species[byName.get(name)].slice(1);
  const ev=a.slice(12,18);
  const stat=base.map((v,i)=>{
   const raw=Math.floor((2*v+a[6+i]+Math.floor(ev[i]/4))*lv/100);
+  if(!i&&name==='ヌケニン')return 1;
   return i?Math.floor((raw+5)*Math.round(a[17+i]*10)/10):raw+lv+10;
  });
  const [h,A,b,c,d]=stat;
@@ -57,6 +68,52 @@ function calc(a){
  const spread=ev.map((v,i)=>v?letters[i]+v:'').join(' ')||'無振り';
  return {stat,values,spread};
 }
+// Each effective stat is represented by the cheapest EV investment that attains it.
+function bestSpreads(a){
+ const budget=510-a[13]-a[15]-a[17];
+ if(budget<0||a[5]===0)return [];
+ const opts=[0,2,4].map(i=>{
+  const unique=new Map();
+  for(let ev=0;ev<=252;ev+=4){
+   const sample=a.slice();sample[12+i]=ev;
+   const value=calc(sample).stat[i];
+   if(!unique.has(value))unique.set(value,ev);
+  }
+  return [...unique].map(([value,ev])=>({value,ev}));
+ });
+ const best=[];
+ for(const h of opts[0]){
+  let j=opts[2].length-1;
+  for(const b of opts[1]){
+   // For fixed H and B, the greatest feasible D wins or ties all objectives.
+   while(j>=0&&h.ev+b.ev+opts[2][j].ev>budget)j--;
+   if(j<0)break;
+   const d=opts[2][j],used=h.ev+b.ev+d.ev;
+   const phys=h.value*b.value,spec=h.value*d.value,sum=phys+spec;
+   [phys,spec,Math.min(phys,spec)].forEach((score,k)=>{
+    const x=best[k];
+    if(!x||score>x.score||(score===x.score&&(sum>x.sum||(sum===x.sum&&used<x.used))))
+     best[k]={score,sum,used,ev:[h.ev,b.ev,d.ev],phys:phys*a[5],spec:spec*a[5]};
+   });
+  }
+ }
+ return best;
+}
+function plans(a){
+ const box=$('plans');box.replaceChildren();
+ const best=a?bestSpreads(a):[];
+ if(!best.length){box.textContent='各入力値と固定する努力値、防御補正を確認してください。';return}
+ best.forEach((x,i)=>{
+  const row=document.createElement('div');row.className='line';
+  const text=document.createElement('div');
+  text.innerHTML='<b>'+['物理','特殊','両受け'][i]+'</b>　H'+x.ev[0]+' B'+x.ev[1]+' D'+x.ev[2]+'<br><small>物理 '+fmt.format(x.phys)+' ／ 特殊 '+fmt.format(x.spec)+'</small>';
+  const button=document.createElement('button');button.textContent='適用';
+  button.setAttribute('aria-label',['物理','特殊','両受け'][i]+'の配分を適用');
+  button.onclick=()=>{[0,2,4].forEach((j,k)=>$('ev'+j).value=x.ev[k]);update()};
+  row.append(text,button);box.append(row);
+ });
+}
+$('optimizer').ontoggle=()=>{if($('optimizer').open)update(false)};
 function apply(a,b){
  $('query').value='';options('',a[0]);
  fields.forEach((id,i)=>$(id).value=a[i+1]);
@@ -69,7 +126,7 @@ function update(changed=true){
  const sum=a.slice(12,18).reduce((x,y)=>x+y,0);
  $('meter').value=sum;
  $('points').textContent='努力値 '+sum+' / 510'+(sum<=510?'　残り '+(510-sum):'');
- $('name').textContent=p?p[0]:'';
+ $('name').textContent=p?'No.'+String(dexIds[byName.get(p[0])]).padStart(4,'0')+' '+p[0]:'';
  $('total').textContent=p?'種族値合計 '+p.slice(1).reduce((x,y)=>x+y):'';
  const error=!p?'ポケモンが見つかりません。':fields.some(id=>$(id).value===''||!$(id).checkValidity())?'数値を確認してください。個体値は0〜31、努力値は0〜252です。':!valid(a)?'入力値を確認してください。':'';
  const nature=a.slice(18);
@@ -96,6 +153,7 @@ function update(changed=true){
   cell.textContent=(delta>0?'+':'')+fmt.format(delta);
   cell.className=delta>0?'up':delta<0?'down':'';
  });
+ if($('optimizer').open)plans(error?null:a);
  if(!error&&changed)try{localStorage.setItem(key,JSON.stringify([a,ref]))}catch{}
 }
 $('query').oninput=()=>{options($('query').value,$('mon').value);update()};

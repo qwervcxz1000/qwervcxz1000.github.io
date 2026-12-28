@@ -55,3 +55,8 @@ button{font-size:13px;padding:5px 7px}select,input{padding:3px 1px}
 #stats select{text-align:center}
 .results td:nth-child(2){font-size:16px}
 }
+h1 span{font-size:14px;display:inline-block;color:#486271}
+#dexSort{display:inline-block;width:17px;height:17px;min-height:0;vertical-align:middle;accent-color:#235672;margin:0}
+#levels button{min-height:30px;padding:3px 11px}
+#optimizer{margin:10px 0 0;box-shadow:none;background:#f2f8fa;border-color:#aac6d2;padding:8px}
+#plans .line{border-top:1px solid #cbdde4}
