@@ -48,6 +48,8 @@ h2 {
   letter-spacing:.12em;
 }
 ul {margin: 8px 4%; padding:0; list-style:none}
+nav a {padding:10px 3px 4px}
+nav p {margin:0 3px 10px 31px; font-size:13px; line-height:1.6; color:#425c70}
 li + li {border-top: 1px dotted #98aab3}
 a {display:block; padding:13px 3px; color:#1649a0; text-underline-offset:3px}
 a:visited {color:#6c417c}
@@ -86,12 +88,18 @@ footer {display:flex;align-items:center;justify-content:space-between;flex-wrap:
   <nav aria-labelledby="menu">
     <h2 id="menu">ツール置き場</h2>
     <ul>
-      <li><a href="./dmax">だいまっくすけいさんよう</a></li>
-      <li><a href="./lethal/">りーさるかんぺ</a></li>
-      <li><a href="./pictskill/">ぴくとすきる</a></li>
-      <li><a href="./sumskill/">しょうかんすきる</a></li>
-      <li><a href="./poke/">ポケモン育成計算（全国図鑑）</a></li>
-      <li><a href="./ff14-damage/">FF14 ダメージ計算式の検証</a></li>
+      <li><a href="./dmax">だいまっくすけいさんよう</a>
+        <p>ポケモンGOのマックスバトルで、最大3匹の火力と耐久を比較。</p></li>
+      <li><a href="./lethal/">りーさるかんぺ</a>
+        <p>Lethal Companyの地図や敵の出現率を確認。タイマー付き。</p></li>
+      <li><a href="./pictskill/">ぴくとすきる</a>
+        <p>FF14のピクトマンサーのスキル回しをダメージ期待値で比較。</p></li>
+      <li><a href="./sumskill/">しょうかんすきる</a>
+        <p>FF14の召喚士のスキル回しを、エギ係数も含めて比較。</p></li>
+      <li><a href="./poke/">ポケモン育成計算（全国図鑑）</a>
+        <p>努力値や性格を変えて、実数値・火力指数・耐久指数を比較。</p></li>
+      <li><a href="./ff14-damage/">FF14 ダメージ計算式の検証</a>
+        <p>実測ダメージとGCDから、レベル補正値や攻撃力係数を推定。</p></li>
     </ul>
   </nav>
   <footer><a href="https://ranger0.com/contact" target="_blank" rel="noopener">お問い合わせ</a><span>© Weld Labo</span></footer>
